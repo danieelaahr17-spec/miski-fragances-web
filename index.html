@@ -21,6 +21,9 @@
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
+        <button class="btn-carrito-header" onclick="toggleCarrito()">
+            Cesta (<span id="contador-carrito">0</span>)
+        </button>
     </header>
 
     <!-- PRESENTACIÓN Y LLAMADA A LA ACCIÓN -->
@@ -39,7 +42,7 @@
             
             <div class="video-container">
                 <video controls poster="imagenes/QORI-1.jpg">
-                    <source src="media/Video-MISKI.mp4" type="video/mp4">
+                    <source src="media/video-miski_3XM8j8RL.mp4" type="video/mp4">
                     Tu navegador no soporta la reproducción de vídeo.
                 </video>
             </div>
@@ -53,50 +56,117 @@
             </div>
         </section>
 
-        <!-- GALERÍA DE PRODUCTOS -->
+        <!-- GALERÍA DE PRODUCTOS INTERACTIVA -->
         <section id="colecciones" class="productos-section">
             <h2>Nuestras Colecciones</h2>
+            <p class="instruccion-clic">Haz clic en cualquier producto para ver su ficha olfativa y añadirlo a tu cesta.</p>
+
             <div class="grid-productos">
                 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Perfume QORI Nº1 (50 ml)',
+                    49,
+                    'imagenes/QORI-1.jpg',
+                    'Fragancia unisex intensa y envolvente. Notas de salida: ishpingo (canela amazónica) y vainilla de Madagascar. Corazón: lúcuma y cacao. Fondo: bálsamo de Perú, vainilla y haba tonka.'
+                )">
                     <img src="imagenes/QORI-1.jpg" alt="Perfume QORI Nº1 en frasco burdeos con detalles dorados">
                     <h3>Perfume QORI Nº1</h3>
-                    <p>Notas de ishpingo, vainilla de Madagascar, lúcuma, cacao y bálsamo de Perú. Desde 35€.</p>
+                    <p class="precio-card">49,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Perfume QORI Nº2 (50 ml)',
+                    49,
+                    'imagenes/QORI-2.jpg',
+                    'Fusión vibrante y luminosa. Notas de salida: pimienta rosa y limón fresco. Corazón: mango maduro y maracuyá. Fondo: madera de cedro y almizcle limpio.'
+                )">
                     <img src="imagenes/QORI-2.jpg" alt="Perfume QORI Nº2 en frasco ámbar con tapón negro y dorado">
                     <h3>Perfume QORI Nº2</h3>
-                    <p>Fusión vibrante de pimienta rosa, limón, mango, maracuyá, cedro y almizcle. Desde 35€.</p>
+                    <p class="precio-card">49,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Bruma Sol de Almendra (90 ml)',
+                    28,
+                    'imagenes/bruma-1.jpg',
+                    'Bruma corporal solar y cremosa. Salida: agua de coco fresco y mandarina dulce. Corazón: pétalos de flor de tiaré y flor de cacao. Fondo: leche de almendras y almizcle blanco.'
+                )">
                     <img src="imagenes/bruma-1.jpg" alt="Bruma corporal Sol de Almendra en frasco esmerilado">
                     <h3>Bruma Sol de Almendra</h3>
-                    <p>Agua de coco fresco, mandarina dulce, flor de tiaré y leche de almendras. Desde 16€.</p>
+                    <p class="precio-card">28,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Crema Manteca de Cacao Blanco (75 ml)',
+                    23,
+                    'imagenes/crema-2.webp',
+                    'Crema nutritiva de textura densa y aterciopelada ideal para pieles secas. Formulada con leche de avena, manteca de cacao sin tostar, iris blanco y almizcle sedoso.'
+                )">
                     <img src="imagenes/crema-2.webp" alt="Crema corporal Manteca de Cacao Blanco y Almizcle Puro">
                     <h3>Crema Manteca de Cacao</h3>
-                    <p>Textura densa y aterciopelada con leche de avena, cacao sin tostar e iris blanco. Desde 18€.</p>
+                    <p class="precio-card">23,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Aceite Elixir Solar de Tiaré y Burití (50 ml)',
+                    27,
+                    'imagenes/aceite-2.webp',
+                    'Aceite sensorial para potenciar el perfume y dar brillo dorado natural. Con aceite de burití amazónico, jojoba, escualano, flor de tiaré, ylang-ylang y ámbar.'
+                )">
                     <img src="imagenes/aceite-2.webp" alt="Aceite corporal Elixir Solar de Tiaré, Burití y Ámbar">
                     <h3>Aceite Elixir Solar</h3>
-                    <p>Aceite de burití amazónico con flor de tiaré, ylang-ylang y ámbar dorado. Desde 27€.</p>
+                    <p class="precio-card">27,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
-                <article class="card">
+                <article class="card" onclick="abrirProducto(
+                    'Pack Néctar Andino (Cofre Ritual)',
+                    85,
+                    'imagenes/pack-2.webp',
+                    'Incluye Perfume QORI Nº1 (50 ml), Aceite Elixir Solar (50 ml) y Crema de Manteca de Cacao (75 ml). La base láctea fija el cacao y el burití potencia las notas resinosas.'
+                )">
                     <img src="imagenes/pack-2.webp" alt="Cofre regalo Pack Néctar Andino de MISKI">
                     <h3>Pack Néctar Andino</h3>
-                    <p>Ritual completo con Perfume QORI Nº1, Aceite Elixir Solar y Crema de Cacao. 85€.</p>
+                    <p class="precio-card">85,00 €</p>
+                    <span class="ver-detalle">Ver ficha y comprar</span>
                 </article>
 
             </div>
         </section>
     </main>
+
+    <!-- VENTANA EMERGENTE (MODAL) DE DETALLE DE PRODUCTO -->
+    <div id="modal-producto" class="modal" onclick="cerrarModalFondo(event)">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <img id="modal-img" src="" alt="Imagen del producto">
+            <div class="modal-info">
+                <h3 id="modal-titulo"></h3>
+                <p id="modal-precio" class="precio-destacado"></p>
+                <p id="modal-desc"></p>
+                <button class="btn-cta" onclick="agregarDesdeModal()">Añadir a la cesta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL LATERAL DEL CARRITO DE COMPRA -->
+    <aside id="panel-carrito" class="carrito-panel">
+        <div class="carrito-header">
+            <h3>Tu Cesta MISKI</h3>
+            <span class="cerrar-carrito" onclick="toggleCarrito()">&times;</span>
+        </div>
+        <div id="lista-carrito" class="carrito-items">
+            <p class="carrito-vacio">Tu cesta está vacía.</p>
+        </div>
+        <div class="carrito-footer">
+            <p class="total-texto">Total: <strong><span id="total-carrito">0,00</span> €</strong></p>
+            <button class="btn-cta btn-full" onclick="finalizarCompra()">Simular Compra</button>
+        </div>
+    </aside>
 
     <!-- PIE DE PÁGINA Y CONTACTO -->
     <footer id="contacto">
@@ -112,5 +182,54 @@
         </div>
     </footer>
 
-</body>
-</html>
+    <!-- JAVASCRIPT PARA EL MODAL Y EL CARRITO -->
+    <script>
+        let productoActual = null;
+        let carrito = [];
+
+        function abrirProducto(nombre, precio, imagen, descripcion) {
+            productoActual = { nombre, precio, imagen };
+            document.getElementById('modal-titulo').textContent = nombre;
+            document.getElementById('modal-precio').textContent = precio.toFixed(2).replace('.', ',') + ' €';
+            document.getElementById('modal-img').src = imagen;
+            document.getElementById('modal-desc').textContent = descripcion;
+            document.getElementById('modal-producto').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-producto').style.display = 'none';
+        }
+
+        function cerrarModalFondo(e) {
+            if (e.target.id === 'modal-producto') {
+                cerrarModal();
+            }
+        }
+
+        function agregarDesdeModal() {
+            if (!productoActual) return;
+            carrito.push(productoActual);
+            actualizarCarrito();
+            cerrarModal();
+            document.getElementById('panel-carrito').classList.add('abierto');
+        }
+
+        function eliminarDelCarrito(indice) {
+            carrito.splice(indice, 1);
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            const contador = document.getElementById('contador-carrito');
+            const totalSpan = document.getElementById('total-carrito');
+
+            contador.textContent = carrito.length;
+
+            if (carrito.length === 0) {
+                lista.innerHTML = '<p class="carrito-vacio">Tu cesta está vacía.</p>';
+                totalSpan.textContent = '0,00';
+                return;
+            }
+
+            let html = '';
